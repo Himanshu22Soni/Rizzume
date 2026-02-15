@@ -1,0 +1,993 @@
+/**
+ * App Global Stylesheet
+ * 
+ * Purpose: Global styles, design system, custom utilities
+ * Location: App-wide CSS configuration
+ * 
+ * Structure:
+ * 1. Font imports and theme configuration
+ * 2. Base HTML/body styles
+ * 3. Base typography styles (h1, h2, etc)
+ * 4. Form element styles
+ * 5. Component utilities (@layer components)
+ * 6. Custom utilities for gradients and shadows
+ * 7. Keyframe animations
+ * 
+ * Design System:
+ * - Color palette: Grays, purples, blues for ATS/feedback
+ * - Fonts: Mona Sans (bold headlines) + Inter (body text from root.tsx)
+ * - Gradients: Purple-to-blue for buttons, grayscale for text
+ * - Shadows: Inset shadows with blue tint for depth
+ * - Border radius: 2xl (16px) for modern, rounded look
+ * 
+ * Why Tailwind CSS 4?:
+ * - Utility-first approach: Faster development
+ * - @theme: Custom design tokens for consistency
+ * - @layer: Organize utilities into layers
+ * - @utility: Create custom utilities from scratch
+ * - Excellent responsive design (mobile-first)
+ * 
+ * Why separate utilities?:
+ * - Reusable classes prevent duplication
+ * - Consistent styling across components
+ * - Easy theme changes in one place
+ * - Better maintainability
+ */
+
+/**
+ * Font Imports
+ * 
+ * Purpose: Load custom fonts from Google Fonts
+ * 
+ * Mona Sans:
+ * - Font family used for headings (h1, page titles)
+ * - Weight range 200-900 for design flexibility
+ * - Modern, slightly geometric feel
+ * - Italic variant for emphasis (never used currently)
+ * - Font display=swap: Show system font while loading
+ * 
+ * Fallback fonts:
+ * - ui-sans-serif: macOS San Francisco
+ * - system-ui: Windows Segoe UI
+ * - sans-serif: Generic fallback
+ * - Color emojis: Apple, Segoe, Noto fonts
+ */
+@import url("https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap");
+
+/**
+ * Tailwind CSS Imports
+ * 
+ * Purpose: Import Tailwind framework and extensions
+ */
+@import "tailwindcss";
+
+/**
+ * Tailwind Animate CSS Plugin
+ * 
+ * Purpose: Add animation utilities
+ * Provides: spin, ping, pulse, bounce animations
+ * Usage: animate-spin, animate-bounce in components
+ */
+@import "tw-animate-css";
+
+/**
+ * @theme: Custom Design Tokens
+ * 
+ * Purpose: Define design system variables
+ * Accessed in Tailwind: text-dark-200, bg-light-blue-100, etc
+ * 
+ * Font configuration:
+ * - Mona Sans: Primary font (headings)
+ * - System fonts: Fallbacks for performance
+ * - Emoji fonts: Modern emoji rendering
+ * 
+ * Colors defined:
+ * - dark-200: Gray text (#475467) for secondary content
+ * - light-blue-100/200: Subtle gradient backgrounds, 10-30% opacity
+ * - badge-green/red/yellow: Score badge backgrounds
+ * - badge-*-text: Score badge text colors
+ * 
+ * Why use @theme?:
+ * - Centralized design tokens
+ * - Easy to modify entire design
+ * - Consistent color usage
+ * - Type-safe in Tailwind
+ */
+@theme {
+  /* Font family: Primary sans-serif for entire app */
+  --font-sans:
+    "Mona Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  /* Dark gray for secondary text and labels */
+  --color-dark-200: #475467;
+
+  /* Light blue for subtle background gradients */
+  /* 10% opacity: Very subtle, barely visible */
+  --color-light-blue-100: #c1d3f81a;
+
+  /* Light blue stronger opacity: 30% */
+  /* Used for gradient borders and hover states */
+  --color-light-blue-200: #a7bff14d;
+
+  /* Badge success/good score background: Light teal */
+  --color-badge-green: #d5faf1;
+
+  /* Badge error/poor score background: Light coral */
+  --color-badge-red: #f9e3e2;
+
+  /* Badge warning/neutral score background: Light orange */
+  --color-badge-yellow: #fceed8;
+
+  /* Badge success text color: Dark teal */
+  --color-badge-green-text: #254d4a;
+
+  /* Badge error text color: Dark red */
+  --color-badge-red-text: #752522;
+
+  /* Badge warning text color: Dark brown */
+  --color-badge-yellow-text: #73321b;
+}
+
+/**
+ * HTML and Body Styles
+ * 
+ * Purpose: Global document background
+ * 
+ * What it does:
+ * - Sets white background for entire page
+ * - Ensures no default margins or padding
+ * - Clean, minimal appearance
+ */
+html,
+body {
+  @apply bg-white;
+}
+
+/**
+ * Main Content Container
+ * 
+ * Purpose: Wrapper for all page content
+ * 
+ * Spacing:
+ * - pt-10: 40px top padding (below navbar)
+ * - px-4/md:px-8/lg:px-12: Responsive horizontal padding
+ *   Mobile: 16px, Tablet: 32px, Desktop: 48px
+ * 
+ * Height:
+ * - min-h-screen: At least full viewport height
+ * - Prevents footer from floating
+ * 
+ * Why responsive padding?:
+ * - Small screens: Less content width needed
+ * - Large screens: More padding for breathing room
+ * - Works on all devices
+ */
+main {
+  @apply min-h-screen pt-10 px-4 md:px-8 lg:px-12;
+}
+
+/**
+ * H1: Page Titles
+ * 
+ * Purpose: Large, eye-catching headers
+ * Location: Homepage title, page headings
+ * 
+ * Styling:
+ * - text-6xl: Huge size (60px)
+ * - text-gradient: Custom purple-black-blue gradient
+ * - leading-tight: Line height 120% (compact)
+ * - tracking-[-2px]: Negative letter spacing (tight)
+ * - font-semibold: Weight 600 (bold)
+ * 
+ * Why gradient text?:
+ * - Eye-catching, modern appearance
+ * - Stands out from body text
+ * - Professional, premium feel
+ * - Matches brand colors
+ * 
+ * Why tight letter spacing?:
+ * - Makes large text feel more impactful
+ * - Better for headlines
+ * - Premium design trend
+ */
+h1 {
+  @apply text-6xl  text-gradient leading-tight tracking-[-2px] font-semibold;
+}
+
+/**
+ * H2: Section Headers
+ * 
+ * Purpose: Medium-sized section titles
+ * 
+ * Styling:
+ * - text-3xl: 30px size
+ * - text-dark-200: Gray color for secondary importance
+ * - Default weight (500) from Tailwind
+ * 
+ * Why gray instead of black?:
+ * - Less aggressive than pure black
+ * - Separates from main h1
+ * - Directs focus to content below
+ */
+h2 {
+  @apply text-3xl text-dark-200;
+}
+
+/**
+ * Form Labels
+ * 
+ * Purpose: Labels for form inputs
+ * 
+ * Styling:
+ * - text-dark-200: Gray text color
+ * - Readable but secondary importance
+ */
+label {
+  @apply text-dark-200;
+}
+
+/**
+ * Input Elements
+ * 
+ * Purpose: Text inputs for forms (job context, etc)
+ * 
+ * Styling:
+ * - w-full: Stretches to container width
+ * - p-4: 16px padding inside input
+ * - inset-shadow: Custom shadow (see utilities)
+ * - rounded-2xl: 16px border radius (modern)
+ * - focus:outline-none: Remove blue browser outline
+ * - bg-white: White background
+ * 
+ * Why inset-shadow?:
+ * - Creates depth feeling
+ * - Input "recessed" into page
+ * - Subtle, professional effect
+ * - Better visual hierarchy
+ */
+input {
+  @apply w-full p-4 inset-shadow rounded-2xl focus:outline-none bg-white;
+}
+
+/**
+ * Textarea Elements
+ * 
+ * Purpose: Multi-line text input for job context
+ * 
+ * Styling: Same as input
+ * - w-full, p-4, inset-shadow, rounded-2xl
+ * - Consistent styling with input fields
+ * - Creates unified form appearance
+ */
+textarea {
+  @apply w-full p-4 inset-shadow rounded-2xl focus:outline-none bg-white;
+}
+
+/**
+ * Form Container
+ * 
+ * Purpose: Wrapper for all form fields
+ * 
+ * Layout:
+ * - flex flex-col: Vertical stacking
+ * - items-start: Left-align items
+ * - gap-8: 32px space between fields
+ * - w-full: Full width container
+ * 
+ * Why vertical layout?:
+ * - Natural reading order (top to bottom)
+ * - Works on all screen sizes
+ * - Clear field separation
+ */
+form {
+  @apply flex flex-col items-start gap-8 w-full;
+}
+
+/**
+ * Component Utilities (@layer components)
+ * 
+ * Purpose: Reusable component classes
+ * Used in: React components via className attribute
+ * 
+ * Benefits of @layer:
+ * - Organizes utilities into layers (base → components → utilities)
+ * - Allows specific cascade for overrides
+ * - Better organization than scattered CSS
+ * - Can reuse complex utility combinations
+ * 
+ * Pattern: Class applies multiple utilities
+ * Example: .primary-button combines 5 utilities into 1 class
+ */
+@layer components {
+  /**
+   * .text-gradient
+   * 
+   * Purpose: Gradient text effect for headings
+   * Used: h1 elements, page titles
+   * 
+   * How it works:
+   * - bg-clip-text: Clip background to text shape
+   * - text-transparent: Make text color transparent
+   * - bg-linear-to-r: Horizontal gradient
+   * - Colors: Purple (#AB8C95) → Black → Blue (#8E97C5)
+   * 
+   * Why this gradient?:
+   * - Purple: Confidence, intelligence
+   * - Black: Professional, serious
+   * - Blue: Trust, technology
+   * - Eye-catching and memorable
+   * 
+   * Browser support: Modern browsers (99%+)
+   */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-linear-to-r from-[#AB8C95] via-[#000000] to-[#8E97C5];
+  }
+
+  /**
+   * .gradient-border
+   * 
+   * Purpose: Container with subtle gradient background
+   * Used: Resume cards, content boxes
+   * 
+   * Layout:
+   * - bg-linear-to-b: Vertical gradient (top to bottom)
+   * - Colors fade from light-blue-100 to light-blue-200
+   * - p-4: 16px padding inside
+   * - rounded-2xl: Modern 16px corners
+   * 
+   * Why light gradient?:
+   * - Subtle, not overwhelming
+   * - Adds visual depth
+   * - Separates content from page
+   * - Professional appearance
+   */
+  .gradient-border {
+    @apply bg-linear-to-b from-light-blue-100 to-light-blue-200 p-4 rounded-2xl;
+  }
+
+  /**
+   * .primary-button
+   * 
+   * Purpose: Main call-to-action button style
+   * Used: Form submission, Upload button, etc
+   * 
+   * Styling:
+   * - primary-gradient: Blue gradient (custom utility)
+   * - text-white: White text for contrast
+   * - rounded-full: 9999px border radius (pill shape)
+   * - px-4 py-2: Horizontal/vertical padding
+   * - cursor-pointer: Shows clickable
+   * - w-full: Spans full width of container
+   * 
+   * Why pill shape?:
+   * - Modern, trendy design
+   * - Draws attention
+   * - Easy to tap on mobile
+   * - Feels interactive
+   */
+  .primary-button {
+    @apply primary-gradient text-white rounded-full px-4 py-2 cursor-pointer w-full;
+  }
+
+  /**
+   * .resume-nav
+   * 
+   * Purpose: Navigation bar in resume detail page
+   * Used: Top of resume.tsx page
+   * 
+   * Layout:
+   * - flex flex-row: Horizontal layout
+   * - justify-between: Space items far apart (left/right)
+   * - items-center: Vertical center alignment
+   * - border-b: Bottom border for separation
+   * - p-4: 16px padding all sides
+   * 
+   * Why this structure?:
+   * - Back button on left, title on right
+   * - Clear visual hierarchy
+   * - Separates navigation from content
+   */
+  .resume-nav {
+    @apply flex flex-row justify-between items-center p-4 border-b border-gray-200;
+  }
+
+  /**
+   * .resume-summary
+   * 
+   * Purpose: Summary section showing scores
+   * Used: Top of resume detail page
+   * 
+   * Main container:
+   * - flex flex-row: Horizontal layout
+   * - items-center: Center vertically
+   * - justify-center: Center horizontally
+   * - gap-4: 16px space between items
+   * - p-4: Padding around
+   * 
+   * Nested .category:
+   * - Gray background: #f9fafb
+   * - rounded-2xl: 16px corners
+   * - flex justify-between: Space items
+   * - Shows one category per row
+   * - Used for 4 score categories
+   */
+  .resume-summary {
+    @apply flex flex-row items-center justify-center p-4 gap-4;
+    .category {
+      @apply flex flex-row gap-2 items-center bg-gray-50 rounded-2xl p-4 w-full justify-between;
+    }
+  }
+
+  /**
+   * .back-button
+   * 
+   * Purpose: Navigation back button
+   * Used: Top of resume detail page
+   * 
+   * Styling:
+   * - flex flex-row: Horizontal icon + text
+   * - items-center: Center vertically
+   * - gap-2: Small space between icon and text
+   * - border border-gray-200: Light border
+   * - rounded-lg: 8px corners
+   * - p-2: Small padding (22px)
+   * - shadow-sm: Subtle drop shadow
+   * 
+   * Why subtle styling?:
+   * - Secondary action (not primary CTA)
+   * - Doesn't compete with main content
+   * - Still visible and clickable
+   * - Professional appearance
+   */
+  .back-button {
+    @apply flex flex-row items-center gap-2 border border-gray-200 rounded-lg p-2 shadow-sm;
+  }
+
+  /**
+   * .auth-button
+   * 
+   * Purpose: OAuth sign-in/sign-out button
+   * Used: auth.tsx page, navbar
+   * 
+   * Styling:
+   * - primary-gradient: Blue gradient background
+   * - rounded-full: Pill shape for emphasis
+   * - py-3 px-6: Large padding (responsive CTA)
+   * - cursor-pointer: Clickable
+   * - w-full: Full width on mobile, constrained on desktop
+   * - text-xl font-semibold: Large, bold text
+   * - text-white: White text for contrast
+   * 
+   * Why larger than primary-button?:
+   * - Sign-in is critical action
+   * - Needs to stand out on auth page
+   * - Encourages user to authenticate
+   */
+  .auth-button {
+    @apply primary-gradient rounded-full py-3 px-6 cursor-pointer w-full text-xl font-semibold text-white;
+  }
+
+  /**
+   * .main-section
+   * 
+   * Purpose: Wrapper for main content area
+   * Used: home.tsx page wrapper
+   * 
+   * Layout:
+   * - flex flex-col: Vertical stacking
+   * - items-center: Center horizontally
+   * - gap-8: 32px space between sections
+   * - pt-12: 48px top padding (below navbar)
+   * - pb-5: 20px bottom padding
+   * - mx-15: Horizontal margin for spacing
+   * 
+   * Why centered layout?:
+   * - Focuses on content
+   * - Professional appearance
+   * - Works on all screen sizes
+   */
+  .main-section {
+    @apply flex flex-col items-center gap-8 pt-12 mx-15 pb-5;
+  }
+
+  /**
+   * .page-heading
+   * 
+   * Purpose: Heading section at top of page
+   * Used: home.tsx heading area
+   * 
+   * Layout:
+   * - flex flex-col: Vertical stacking
+   * - items-center: Center horizontally
+   * - gap-8: 32px space (heading + description)
+   * - max-w-4xl: Max width 56em (readable)
+   * - text-center: Center-align text
+   * 
+   * Why max-width?:
+   * - Text stays readable on large screens
+   * - 60-70 characters per line is optimal
+   * - Prevents stretching too wide
+   */
+  .page-heading {
+    @apply flex flex-col items-center gap-8 max-w-4xl text-center;
+  }
+
+  /**
+   * .resumes-section
+   * 
+   * Purpose: Container for resume cards grid
+   * Used: home.tsx resume listing
+   * 
+   * Responsive grid:
+   * - grid-cols-1: 1 column on mobile
+   * - md:grid-cols-2: 2 columns on tablet (768px+)
+   * - lg:grid-cols-3: 3 columns on desktop (1024px+)
+   * - gap-6: 24px space between cards
+   * - w-full: Full width container
+   * - max-w-7xl: Max width 80em (1280px)
+   * - mt-10: 40px top margin
+   * 
+   * Why responsive?:
+   * - Mobile: 1 card per row
+   * - Tablet: 2 cards per row
+   * - Desktop: 3 cards per row (optimal)
+   * - Scales with screen size
+   * 
+   * Why 3-column on desktop?:
+   * - Shows 3 resumes without scrolling
+   * - Optimal for viewing multiple items
+   * - Professional product layout
+   */
+  .resumes-section {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-7xl mt-10;
+  }
+
+  /**
+   * .resume-card
+   * 
+   * Purpose: Individual resume card in grid
+   * Used: ResumeCard component wrapper
+   * 
+   * Styling:
+   * - flex flex-col: Vertical stacking
+   * - gap-6: 24px between card sections
+   * - bg-white: White background for separation
+   * - rounded-2xl: 16px corners (modern)
+   * - p-4: 16px padding inside
+   * 
+   * Used for:
+   * - Score circle on top
+   * - Resume preview image
+   * - Metadata (name, date, etc)
+   * 
+   * Why flex-col?:
+   * - Natural reading order
+   * - Image on top, details below
+   * - Works on all screen sizes
+   */
+  .resume-card {
+    @apply flex flex-col gap-6 bg-white rounded-2xl p-4;
+  }
+
+  /**
+   * .resume-card-header
+   * 
+   * Purpose: Top section of resume card
+   * Used: ResumeCard score and metadata area
+   * 
+   * Responsive layout:
+   * - flex flex-row: Horizontal by default
+   * - gap-2: 8px space between items
+   * - justify-between: Space items apart
+   * - min-h-27.5: Minimum height (110px)
+   * 
+   * Mobile responsive:
+   * - max-sm:flex-col: Stack vertically on mobile
+   * - max-md:justify-center: Center on tablet
+   * - max-md:items-center: Center items vertically
+   * 
+   * Contains:
+   * - Score badge on left
+   * - Resume name on right
+   */
+  .resume-card-header {
+    @apply flex flex-row gap-2 justify-between min-h-27.5 max-sm:flex-col items-center max-md:justify-center max-md:items-center;
+  }
+
+  /**
+   * .feedback-section
+   * 
+   * Purpose: Right column in resume detail page
+   * Used: resume.tsx feedback area
+   * 
+   * Desktop layout:
+   * - flex flex-col: Vertical stacking
+   * - gap-8: 32px space between sections
+   * - w-1/2: 50% width (right side)
+   * - px-8: 32px horizontal padding
+   * - py-6: 24px vertical padding
+   * 
+   * Mobile responsive:
+   * - max-lg:w-full: Full width on tablet/mobile
+   * - Stacks below PDF on small screens
+   * 
+   * Why two-column on desktop?:
+   * - PDF preview on left (sticky)
+   * - Feedback on right (scrollable)
+   * - Both visible simultaneously
+   * 
+   * Why full-width on mobile?:
+   * - PDF above, feedback below
+   * - Optimized for vertical scrolling
+   * - Better mobile experience
+   */
+  .feedback-section {
+    @apply flex flex-col gap-8 w-1/2 px-8 max-lg:w-full py-6;
+  }
+
+  /**
+   * .navbar
+   * 
+   * Purpose: Navigation bar at top of page
+   * Used: Navbar component wrapper
+   * 
+   * Styling:
+   * - flex flex-row: Horizontal layout
+   * - justify-between: Logo left, buttons right
+   * - items-center: Center vertically
+   * - bg-white: White background
+   * - rounded-full: Pill-shaped navbar
+   * - p-4 px-10: Padding (horizontal more)
+   * - max-w-7xl: Max width constraint
+   * - mx-auto: Center on page
+   * 
+   * Why pill shape?:
+   * - Modern, premium appearance
+   * - Stands out as distinct element
+   * - Matches button style
+   * - Cohesive design system
+   */
+  .navbar {
+    @apply flex flex-row justify-between items-center bg-white rounded-full p-4 px-10 max-w-7xl mx-auto;
+  }
+
+  /**
+   * .score-badge
+   * 
+   * Purpose: Small badge showing score status
+   * Used: Summary.tsx category badges
+   * 
+   * Layout:
+   * - flex flex-row: Horizontal layout
+   * - items-center: Center vertically
+   * - justify-center: Center horizontally
+   * - py-1 px-2: Small padding (pill shape)
+   * - gap-4: Space between icon and text
+   * - rounded-[96px]: Pill-shaped (full round)
+   * 
+   * Background colors:
+   * - Dynamic based on score (green/yellow/red)
+   * - Applied separately per badge type
+   * 
+   * Used for:
+   * - Shows "Excellent", "Good", "Needs Work"
+   * - Color indicates quality level
+   */
+  .score-badge {
+    @apply flex flex-row items-center justify-center py-1 px-2 gap-4 rounded-[96px];
+  }
+
+  /**
+   * .form-div
+   * 
+   * Purpose: Wrapper for single form field
+   * Used: FileUploader component field wrapper
+   * 
+   * Layout:
+   * - flex flex-col: Vertical stacking
+   * - gap-2: Small space (label to input)
+   * - w-full: Full width
+   * - items-start: Left-align label
+   * 
+   * Contains:
+   * - <label> above
+   * - <input> or <textarea> below
+   * 
+   * Why wrapper?:
+   * - Groups label with input
+   * - Consistent field spacing
+   * - Easy to add validation styles
+   */
+  .form-div {
+    @apply flex flex-col gap-2 w-full items-start;
+  }
+
+  /**
+   * .uplader-drag-area
+   * 
+   * Purpose: Drag-drop zone for PDF upload
+   * Used: FileUploader component drop area
+   * 
+   * Note: Typo in class name (uplader instead of uploader)
+   * Left as-is to maintain existing usage
+   * 
+   * Styling:
+   * - relative: Position context for children
+   * - p-8: Large padding (32px)
+   * - text-center: Center text
+   * - transition-all duration-700: Smooth animation
+   * - cursor-pointer: Shows clickable
+   * - bg-white: White background
+   * - rounded-2xl: 16px corners
+   * - min-h-52: Minimum height 208px
+   * 
+   * Animation:
+   * - Animates on hover (drag-over state)
+   * - Scales or color changes
+   * - Provides visual feedback
+   * 
+   * Why large?:
+   * - Easy to drag files to
+   * - Obvious drop zone
+   * - Better mobile UX
+   */
+  .uplader-drag-area {
+    @apply relative p-8 text-center transition-all duration-700 cursor-pointer bg-white rounded-2xl min-h-52;
+  }
+
+  /**
+   * .uploader-selected-file
+   * 
+   * Purpose: Shows selected file details
+   * Used: FileUploader component after file selected
+   * 
+   * Layout:
+   * - flex items-center: Horizontal, centered
+   * - justify-between: Filename left, close icon right
+   * - p-3: 12px padding
+   * - bg-gray-50: Light gray background
+   * - rounded-2xl: 16px corners (matches upload area)
+   * 
+   * Contains:
+   * - Filename on left
+   * - File size in middle
+   * - Close/X button on right
+   * 
+   * Why gray background?:
+   * - Distinguishes from input
+   * - Shows it's selected/active
+   * - Subtle visual feedback
+   */
+  .uploader-selected-file {
+    @apply flex items-center justify-between p-3 bg-gray-50 rounded-2xl;
+  }
+}
+
+/**
+ * Custom Utility Classes (@utility)
+ * 
+ * Purpose: Reusable utility classes for styling
+ * Unlike @layer components: Don't combine utilities
+ * These define new CSS properties/effects
+ * 
+ * Used: Directly in className attributes
+ * Example: className="bg-gradient" or "primary-gradient"
+ * 
+ * Why custom utilities?:
+ * - Some effects can't be made from Tailwind utilities
+ * - Gradients need specific CSS properties
+ * - Box shadows need specific values
+ * - Better performance than inline styles
+ */
+
+/**
+ * .bg-gradient
+ * 
+ * Purpose: Background gradient for page
+ * Used: Not currently used in components
+ * 
+ * Gradient:
+ * - Fades from light blue (#f0f4ff) to pink/red (#fa7185)
+ * - Blue at top 60%, fades to pink below
+ * - cc opacity on red: 80% opacity
+ * 
+ * Why this gradient?:
+ * - Creates visual hierarchy
+ * - Draws eye down page
+ * - Soft pink/red suggests action/urgency
+ * - Blue suggests trust/calm
+ * 
+ * Uses: to bottom = top to bottom direction
+ */
+@utility bg-gradient {
+  background: linear-gradient(to bottom, #f0f4ff 60%, #fa7185cc);
+}
+
+/**
+ * .text-gradient
+ * 
+ * Purpose: Gradient text color effect
+ * Used: h1 elements, page titles
+ * Duplicated from @layer (both available)
+ * 
+ * Gradient:
+ * - Horizontal gradient (left to right)
+ * - Purple (#AB8C95) on left
+ * - Black (#000000) in middle
+ * - Blue (#8E97C5) on right
+ * 
+ * Technical:
+ * - bg-clip-text: Clip background to text shape
+ * - text-transparent: Make text itself transparent
+ * - Background shows through text
+ * - Creates gradient text effect
+ */
+@utility text-gradient {
+  @apply bg-clip-text text-transparent bg-linear-to-r from-[#AB8C95] via-[#000000] to-[#8E97C5];
+}
+
+/**
+ * .gradient-hover
+ * 
+ * Purpose: Gradient background for hover states
+ * Used: Hover effects on interactive elements
+ * 
+ * Gradient:
+ * - Vertical gradient (top to bottom)
+ * - light-blue-100: Very subtle top
+ * - light-blue-200: Slightly stronger bottom
+ * - Creates smooth fade effect
+ * 
+ * Why use on hover?:
+ * - Shows element is interactive
+ * - Visual feedback to user
+ * - Subtle but noticeable
+ * - Matches design system colors
+ * 
+ * Applied to: Buttons, cards on hover
+ */
+@utility gradient-hover {
+  @apply bg-linear-to-b from-light-blue-100 to-light-blue-200;
+}
+
+/**
+ * .primary-gradient
+ * 
+ * Purpose: Main button gradient color
+ * Used: .primary-button class, .auth-button class
+ * Applied to: All CTA buttons
+ * 
+ * Gradient:
+ * - Vertical gradient (top to bottom)
+ * - Top: #8e98ff (bright purple-blue)
+ * - Bottom: #606beb (darker blue)
+ * - Creates smooth color transition
+ * 
+ * Box Shadow:
+ * - Large shadow: 0px 74px 21px
+ * - Color: #6678ef00 (transparent blue)
+ * - Creates depth, lifts button off page
+ * - Shadow size shows button importance
+ * 
+ * Why this gradient?:
+ * - Tech company feel (purple-blue)
+ * - Draws attention to CTAs
+ * - Modern, professional look
+ * - Good contrast with white text
+ */
+@utility primary-gradient {
+  background: linear-gradient(to bottom, #8e98ff, #606beb);
+  box-shadow: 0px 74px 21px 0px #6678ef00;
+}
+
+/**
+ * .primary-gradient-hover
+ * 
+ * Purpose: Darker gradient on hover
+ * Used: Hover state for primary buttons
+ * 
+ * Gradient:
+ * - Same direction (top to bottom)
+ * - Top: #717dff (darker than normal)
+ * - Bottom: #4957eb (much darker)
+ * - Creates pressed/active feeling
+ * 
+ * Why darker on hover?:
+ * - Shows button is interactive
+ * - Indicates it's responding to user
+ * - Creates depth (darker = pressed)
+ * - Better visual feedback
+ * 
+ * Transition: Applied with transition-all duration-200
+ */
+@utility primary-gradient-hover {
+  background: linear-gradient(to bottom, #717dff, #4957eb);
+}
+
+/**
+ * .inset-shadow
+ * 
+ * Purpose: Recessed shadow effect on form inputs
+ * Used: input, textarea elements
+ * 
+ * Box Shadow:
+ * - inset: Creates inner shadow (recessed effect)
+ * - 0 0 12px: 12px blur radius (large, soft)
+ * - 0px offset: Shadow is centered
+ * - rgba(36, 99, 235, 0.2): Blue shadow at 20% opacity
+ * - Creates subtle depth
+ * 
+ * Backdrop Filter:
+ * - blur(10px): Slight blur effect
+ * - Creates frosted glass appearance
+ * - Subtle effect, not overwhelming
+ * 
+ * Combined effect:
+ * - Input appears recessed into page
+ * - Professional, modern appearance
+ * - Subtle glass-morphism trend
+ * - Better visual hierarchy
+ * 
+ * Why blue shadow?:
+ * - Matches brand color (#2463eb)
+ * - Subtle but recognizable
+ * - Creates brand consistency
+ */
+@utility inset-shadow {
+  box-shadow: inset 0 0 12px 0 rgba(36, 99, 235, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+/**
+ * Keyframe Animations
+ * 
+ * Purpose: Define animation sequences
+ * Used: With animation-* Tailwind classes
+ * 
+ * How keyframes work:
+ * - from: Starting state (0% progress)
+ * - to: Ending state (100% progress)
+ * - Element smoothly transitions between
+ * - Repeats based on animation-* class
+ * 
+ * Apply animation:
+ * - className="animate-fadeIn" on component
+ * - Uses @keyframes fadeIn defined below
+ * - animation: fadeIn 0.3s ease-in-out
+ */
+
+/**
+ * @keyframes fadeIn
+ * 
+ * Purpose: Fade in animation for elements
+ * Used: Components appearing on page load
+ * 
+ * Animation:
+ * - from: opacity 0 (invisible)
+ * - to: opacity 1 (fully visible)
+ * - Smooth fade over specified duration
+ * 
+ * Applied with: animate-fadeIn class
+ * Duration: Set on component with style
+ * 
+ * Why fade in?:
+ * - Smooth entry, not jarring
+ * - Professional appearance
+ * - Draws attention to new content
+ * - Better UX than instant appearance
+ * 
+ * Usage:
+ * - Page load animations
+ * - Modal/dialog appearances
+ * - Content that loads dynamically
+ * - Improved perceived performance
+ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
